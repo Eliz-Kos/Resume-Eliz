@@ -1,0 +1,618 @@
+:root {
+  --bg: #f4f1ec;
+  --card: #ffffff;
+  --text: #3f3a35;
+  --muted: #857c73;
+  --accent: #93a88b;
+  --accent-dark: #4f6b52;
+  --accent-deep: #35503a;
+  --soft: #e7e1d8;
+  --blue: #9fb3c8;
+  --peach: #e8d5c4;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  position: relative;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.7;
+  letter-spacing: 0.2px;
+  overflow-x: hidden;
+}
+
+/* ---------- Боковые зелёные градиенты (все страницы) ---------- */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 210px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    to right,
+    rgba(79, 107, 82, 0.42),
+    rgba(147, 168, 139, 0.16) 55%,
+    rgba(147, 168, 139, 0) 100%
+  );
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 210px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    to left,
+    rgba(79, 107, 82, 0.42),
+    rgba(147, 168, 139, 0.16) 55%,
+    rgba(147, 168, 139, 0) 100%
+  );
+}
+
+/* Контент поверх боковых градиентов */
+nav, header, main, footer, .container, .row, .col, [class*="col-"] {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Навигация ---------- */
+.navbar-custom {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--soft);
+  overflow: hidden;
+}
+
+/* Боковые градиенты навбара: ≈1–2 см от края к белому */
+.navbar-custom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 110px;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(79, 107, 82, 0.75),
+    rgba(147, 168, 139, 0.35) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.navbar-custom::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 110px;
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    rgba(79, 107, 82, 0.75),
+    rgba(147, 168, 139, 0.35) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.navbar-custom .container { z-index: 1; }
+
+.navbar-custom .navbar-brand {
+  font-weight: 800;
+  color: var(--accent-deep);
+  letter-spacing: 0.5px;
+}
+
+.navbar-custom .navbar-brand span { color: var(--accent); }
+
+.navbar-custom .nav-link {
+  color: var(--muted);
+  font-weight: 600;
+  padding: 0.45rem 1.1rem;
+  border-radius: 30px;
+  transition: all 0.25s ease;
+}
+
+.navbar-custom .nav-link:hover {
+  color: var(--accent-deep);
+  background-color: var(--soft);
+}
+
+.navbar-custom .nav-link.active {
+  color: #fff;
+  background-color: var(--accent-dark);
+  box-shadow: 0 6px 16px rgba(79, 107, 82, 0.35);
+}
+
+/* ---------- Декоративная шапка ---------- */
+.hero {
+  position: relative;
+  padding: 4.5rem 0 4rem;
+}
+
+.hero h1 {
+  font-weight: 800;
+  font-size: 2.3rem;
+  line-height: 1.22;
+  margin-bottom: 1rem;
+  color: var(--accent-deep);
+}
+
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(120deg, var(--accent-dark), var(--blue));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero .lead { color: var(--muted); font-size: 1.08rem; }
+
+/* Фото-герой */
+.hero-photo-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--blue));
+  opacity: 0.35;
+  z-index: -1;
+  filter: blur(2px);
+}
+
+.hero-photo {
+  width: 100%;
+  max-width: 330px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 26px;
+  border: 6px solid #fff;
+  box-shadow: 0 22px 48px rgba(70, 60, 50, 0.20);
+}
+
+/* Факты-плашки */
+.fact-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 1.5rem 0 0;
+}
+
+.fact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin-bottom: 0.6rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid var(--soft);
+  border-radius: 12px;
+  padding: 0.55rem 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.fact-list li:hover { transform: translateX(4px); }
+
+.fact-list li::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin-top: 0.55rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+}
+
+/* ---------- Заголовки ---------- */
+.page-header {
+  padding: 4.2rem 0 2.6rem;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-weight: 800;
+  font-size: 2.4rem;
+  margin-bottom: 0.8rem;
+  color: var(--accent-deep);
+}
+
+.page-header .lead {
+  color: var(--muted);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-weight: 800;
+  font-size: 1.45rem;
+  margin-bottom: 1.4rem;
+  position: relative;
+  padding-left: 1.1rem;
+  color: var(--accent-deep);
+  scroll-margin-top: 90px; /* чтобы якорь не прятался под навбаром */
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.22rem;
+  bottom: 0.22rem;
+  width: 5px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--accent-dark), var(--accent));
+}
+
+/* ---------- Карточки ---------- */
+.card-soft {
+  background: var(--card);
+  border: 1px solid var(--soft);
+  border-radius: 20px;
+  padding: 1.8rem 2rem;
+  box-shadow: 0 8px 28px rgba(90, 80, 70, 0.07);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-soft::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), var(--blue), var(--peach));
+  opacity: 0.8;
+}
+
+.card-soft:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 38px rgba(90, 80, 70, 0.12);
+}
+
+.card-soft h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 0.6rem; color: var(--accent-deep); }
+.card-soft p { color: var(--muted); margin-bottom: 0; }
+
+/* ---------- Фото-рамки ---------- */
+.photo-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--soft);
+  box-shadow: 0 12px 30px rgba(90, 80, 70, 0.12);
+  position: relative;
+  background: var(--soft);
+}
+
+.photo-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(53, 80, 58, 0.16));
+  pointer-events: none;
+}
+
+.photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.photo-narrow { aspect-ratio: 4 / 3; }
+.photo-tall   { aspect-ratio: 5 / 7; } /* фото валяния — 5:7 */
+
+/* ---------- Фото публикаций: 3 шт., формат 5:7 ---------- */
+.photo-pub {
+  aspect-ratio: 5 / 7;
+}
+
+.pub-photos .photo-frame {
+  border-radius: 18px;
+}
+
+.pub-photos .photo-caption {
+  min-height: 2.4rem; /* чтобы подписи выравнивались по высоте */
+  margin-bottom: 0;
+}
+
+.photo-caption {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 0.6rem;
+}
+
+/* ---------- Списки ---------- */
+.list-soft { list-style: none; padding-left: 0; margin-bottom: 0; }
+
+.list-soft li {
+  position: relative;
+  padding: 0.45rem 0.6rem 0.45rem 2rem;
+  margin-bottom: 0.45rem;
+  color: var(--text);
+  background: rgba(244, 241, 236, 0.7);
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.list-soft li:hover { background: var(--soft); }
+
+.list-soft li::before {
+  content: "✓";
+  position: absolute;
+  left: 0.6rem;
+  top: 0.42rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #fff;
+  background: var(--accent-dark);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Публикации ---------- */
+.pub-item {
+  border-left: 4px solid var(--accent);
+  padding: 0.2rem 0 0.2rem 1.4rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.pub-item::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 0.45rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  border: 4px solid var(--accent-dark);
+}
+
+.pub-item h4 { font-size: 1.08rem; font-weight: 800; margin-bottom: 0.4rem; color: var(--accent-deep); }
+.pub-item .pub-meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.5rem; }
+.pub-item a { color: var(--accent-dark); text-decoration: none; border-bottom: 1px dashed var(--accent); }
+.pub-item a:hover { color: var(--text); border-bottom-style: solid; }
+
+/* ---------- Контакты ---------- */
+.contact-box {
+  background: linear-gradient(135deg, #e7e1d8, #dfe7dd);
+  border-radius: 20px;
+  padding: 1.7rem 2rem;
+  border: 1px solid var(--soft);
+}
+
+.contact-box a { color: var(--accent-deep); text-decoration: none; font-weight: 700; }
+.contact-box a:hover { text-decoration: underline; }
+
+/* ---------- Бейджи и цитаты ---------- */
+.badge-soft {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid var(--accent);
+  color: var(--accent-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.35rem 0.9rem;
+  border-radius: 30px;
+  margin: 0.2rem 0.3rem 0.2rem 0;
+  transition: all 0.2s ease;
+}
+
+.badge-soft:hover { background: var(--accent-dark); color: #fff; }
+
+.quote-soft {
+  font-style: italic;
+  color: var(--accent-deep);
+  border-left: 4px solid var(--blue);
+  background: rgba(159, 179, 200, 0.12);
+  border-radius: 0 14px 14px 0;
+  padding: 1rem 1.4rem;
+  margin: 1.8rem 0;
+}
+
+/* ---------- Цифры-факты (кликабельные) ---------- */
+.stat-grid { margin-top: 2.5rem; }
+
+.stat-link {
+  display: block;
+  height: 100%;
+  text-decoration: none !important;
+  color: inherit;
+  transition: transform 0.25s ease;
+}
+
+.stat-link:hover { transform: translateY(-5px); }
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid var(--soft);
+  border-radius: 18px;
+  padding: 1.4rem 1rem;
+  text-align: center;
+  height: 100%;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.stat-link:hover .stat-card {
+  border-color: var(--accent);
+  box-shadow: 0 14px 32px rgba(79, 107, 82, 0.18);
+}
+
+.stat-num {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--accent-dark);
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+}
+
+/* ---------- Футер ---------- */
+.footer-soft {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--soft);
+  margin-top: 4.5rem;
+  padding: 0.9rem 0;               /* компактнее, чем было */
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* Боковые градиенты, как у навбара */
+.footer-soft::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 110px;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(79, 107, 82, 0.75),
+    rgba(147, 168, 139, 0.35) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.footer-soft::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 110px;
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    rgba(79, 107, 82, 0.75),
+    rgba(147, 168, 139, 0.35) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.footer-soft .container {
+  position: relative;
+  z-index: 1;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Логотип в футере — крупнее */
+.footer-logo {
+  height: 44px;      /* было 28px; можно 40–52px */
+  width: auto;       /* пропорции не искажаются */
+  display: block;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 768px) {
+  body::before, body::after { width: 90px; }
+  .navbar-custom::before, .navbar-custom::after { width: 60px; }
+
+  .hero { padding: 2.6rem 0 2rem; }
+  .hero h1 { font-size: 1.7rem; }
+  .hero-photo { max-width: 250px; }
+  .page-header { padding: 2.6rem 0 1.6rem; }
+  .page-header h1 { font-size: 1.75rem; }
+  .card-soft { padding: 1.4rem 1.3rem; }
+  .stat-num { font-size: 1.6rem; }
+}
+
+
+
+/* =========================================================
+   ПРОСТОЙ CSS-ЛАЙТБОКС БЕЗ JS
+   ========================================================= */
+
+.photo-frame img,
+.hero-photo { cursor: zoom-in; }
+
+/* Невидимый якорь для закрытия (чтобы не прыгать наверх) */
+.lb-marker {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 38, 32, 0.90);
+  backdrop-filter: blur(6px);
+  padding: 2rem;
+}
+
+.lightbox:target { display: flex; }
+
+/* Вся область — ссылка «закрыть» */
+.lightbox-close {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: zoom-out;
+  z-index: 0;
+}
+
+/* Изображение вписано целиком, без искажений */
+.lightbox img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 90vw;
+  max-height: 86vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  border: 6px solid #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  cursor: zoom-out;
+}
+
+/* Подпись */
+.lightbox-caption {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.85rem;
+  background: rgba(53, 80, 58, 0.55);
+  padding: 0.35rem 0.9rem;
+  border-radius: 30px;
+  white-space: nowrap;
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 2;
+}
