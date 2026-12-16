@@ -134,6 +134,61 @@ nav, header, main, footer, .container, .row, .col, [class*="col-"] {
   box-shadow: 0 6px 16px rgba(79, 107, 82, 0.35);
 }
 
+/* Видимая иконка-гамбургер вместо спрайта Bootstrap */
+.navbar-custom .navbar-toggler {
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(79, 107, 82, 0.15);
+}
+
+.navbar-custom .navbar-toggler-icon {
+  background-image: none !important;
+  width: 22px;
+  height: 16px;
+  position: relative;
+  display: block;
+}
+
+.navbar-custom .navbar-toggler-icon::before,
+.navbar-custom .navbar-toggler-icon::after,
+.navbar-custom .navbar-toggler-icon {
+  border-top: none;
+}
+
+/* Три полоски: верхняя, средняя, нижняя */
+.navbar-custom .navbar-toggler-icon::before,
+.navbar-custom .navbar-toggler-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-dark);
+}
+
+.navbar-custom .navbar-toggler-icon::before { top: 0; }
+.navbar-custom .navbar-toggler-icon::after  { bottom: 0; }
+
+/* Средняя полоска — через фон самого элемента */
+.navbar-custom .navbar-toggler-icon {
+  background-image: none;
+  background-color: transparent;
+}
+.navbar-custom .navbar-toggler-icon {
+  background: linear-gradient(var(--accent-dark), var(--accent-dark)) center / 22px 2px no-repeat;
+}
+
+
+
+
 /* ---------- Декоративная шапка ---------- */
 .hero {
   position: relative;
